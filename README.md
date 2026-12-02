@@ -36,6 +36,10 @@ TanStack Start app. `vercel.json` pins the framework preset. Import the repo or
 run `vercel`, confirm the Node.js version (22+), and deploy. There are no
 environment variables to set: every visitor supplies their own AIsa key.
 
+Vercel Web Analytics is mounted in the root layout. Enable it once under the
+project's **Analytics** tab; it is cookieless and does not receive search text
+or API keys.
+
 ### How auth works
 
 - The key is sent once to `POST /api/session`, verified with AIsa's free

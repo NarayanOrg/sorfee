@@ -1,4 +1,5 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
+import { Analytics } from "@vercel/analytics/react"
 
 import appCss from "../styles.css?url"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -96,6 +97,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <Toaster position="bottom-right" />
           </TooltipProvider>
         </ThemeProvider>
+        <Analytics />
         <Scripts />
       </body>
     </html>
