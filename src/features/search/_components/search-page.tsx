@@ -20,6 +20,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { GitHubStars } from "@/components/github-stars"
 import { ApiKeyDialog } from "@/features/auth/_components/api-key-dialog"
 import { SessionBadge } from "@/features/auth/_components/session-badge"
 import { COMPARE_LIMIT } from "@/lib/constants"
@@ -179,6 +180,7 @@ export function SearchPage() {
             Sorfee
           </a>
           <div className="flex items-center gap-1">
+            <GitHubStars />
             <SessionBadge />
             <ThemeToggle />
           </div>

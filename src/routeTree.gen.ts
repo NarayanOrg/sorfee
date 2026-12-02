@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiGithubStarsRouteImport } from './routes/api/github-stars'
 import { Route as ApiScriptRouteImport } from './routes/api/script'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as ApiSessionRouteImport } from './routes/api/session'
@@ -18,6 +19,11 @@ import { Route as ApiVideosRouteImport } from './routes/api/videos'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGithubStarsRoute = ApiGithubStarsRouteImport.update({
+  id: '/api/github-stars',
+  path: '/api/github-stars',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiScriptRoute = ApiScriptRouteImport.update({
@@ -43,6 +49,7 @@ const ApiVideosRoute = ApiVideosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/github-stars': typeof ApiGithubStarsRoute
   '/api/script': typeof ApiScriptRoute
   '/api/search': typeof ApiSearchRoute
   '/api/session': typeof ApiSessionRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/github-stars': typeof ApiGithubStarsRoute
   '/api/script': typeof ApiScriptRoute
   '/api/search': typeof ApiSearchRoute
   '/api/session': typeof ApiSessionRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/github-stars': typeof ApiGithubStarsRoute
   '/api/script': typeof ApiScriptRoute
   '/api/search': typeof ApiSearchRoute
   '/api/session': typeof ApiSessionRoute
@@ -66,12 +75,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/api/script' | '/api/search' | '/api/session' | '/api/videos'
+    | '/'
+    | '/api/github-stars'
+    | '/api/script'
+    | '/api/search'
+    | '/api/session'
+    | '/api/videos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/script' | '/api/search' | '/api/session' | '/api/videos'
+  to:
+    | '/'
+    | '/api/github-stars'
+    | '/api/script'
+    | '/api/search'
+    | '/api/session'
+    | '/api/videos'
   id:
     | '__root__'
     | '/'
+    | '/api/github-stars'
     | '/api/script'
     | '/api/search'
     | '/api/session'
@@ -80,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiGithubStarsRoute: typeof ApiGithubStarsRoute
   ApiScriptRoute: typeof ApiScriptRoute
   ApiSearchRoute: typeof ApiSearchRoute
   ApiSessionRoute: typeof ApiSessionRoute
@@ -93,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/github-stars': {
+      id: '/api/github-stars'
+      path: '/api/github-stars'
+      fullPath: '/api/github-stars'
+      preLoaderRoute: typeof ApiGithubStarsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/script': {
@@ -128,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiGithubStarsRoute: ApiGithubStarsRoute,
   ApiScriptRoute: ApiScriptRoute,
   ApiSearchRoute: ApiSearchRoute,
   ApiSessionRoute: ApiSessionRoute,
