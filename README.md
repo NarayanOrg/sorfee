@@ -29,6 +29,13 @@ pnpm dev
 Open http://localhost:3000, click **Connect AIsa**, and paste your own API key.
 Create one at [console.aisa.one/api-keys](https://console.aisa.one/api-keys).
 
+### Deploying to Vercel
+
+The app builds with [Nitro](https://nitro.build/), which Vercel detects as a
+TanStack Start app. `vercel.json` pins the framework preset. Import the repo or
+run `vercel`, confirm the Node.js version (22+), and deploy. There are no
+environment variables to set: every visitor supplies their own AIsa key.
+
 ### How auth works
 
 - The key is sent once to `POST /api/session`, verified with AIsa's free

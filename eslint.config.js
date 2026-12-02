@@ -21,6 +21,9 @@ export default [
       ".prettierrc",
       ".agents/**",
       ".opencode/**",
+      ".output/**",
+      ".nitro/**",
+      ".vercel/**",
     ],
   },
 ]

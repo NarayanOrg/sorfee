@@ -4,6 +4,15 @@ import appCss from "../styles.css?url"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import {
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  SITE_CANONICAL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  STRUCTURED_DATA,
+} from "@/lib/site"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,22 +22,37 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      {
-        title: "Sorfee — find winning products before they peak",
-      },
-      {
-        name: "description",
-        content:
-          "Describe a product or paste a marketplace link. Sorfee ranks live results from TikTok Shop, AliExpress, Alibaba, Amazon and Xianyu, then drafts a 30-second script.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "application-name", content: SITE_NAME },
+      { name: "author", content: SITE_NAME },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "theme-color", content: "#ffffff" },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:url", content: SITE_CANONICAL },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [
+      { rel: "canonical", href: SITE_CANONICAL },
       {
         rel: "icon",
         href: "/logo.png",
         type: "image/png",
       },
+      { rel: "apple-touch-icon", href: "/logo.png" },
       {
         rel: "manifest",
         href: "/manifest.json",
@@ -58,6 +82,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(STRUCTURED_DATA),
+          }}
+        />
       </head>
       <body>
         <ThemeProvider>

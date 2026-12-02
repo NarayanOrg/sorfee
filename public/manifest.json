@@ -1,6 +1,7 @@
 {
   "short_name": "Sorfee",
   "name": "Sorfee — product research",
+  "description": "Rank live marketplace results, draft a video script and estimate margin.",
   "icons": [
     {
       "src": "logo.png",
@@ -9,8 +10,9 @@
       "purpose": "any"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#ffffff",
   "background_color": "#ffffff"
 }
